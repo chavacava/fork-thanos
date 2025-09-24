@@ -225,7 +225,7 @@ func getTlsVersion(tlsMinVersion string) (uint16, error) {
 	}
 
 	if _, ok := validOption.tlsOption[tlsMinVersion]; !ok {
-		return 0, errors.New(fmt.Sprintf("invalid TLS version: %s, valid values are %s", tlsMinVersion, validOption.joinString()))
+		return 0, fmt.Errorf("invalid TLS version: %s, valid values are %s", tlsMinVersion, validOption.joinString())
 	}
 
 	return validOption.tlsOption[tlsMinVersion], nil
