@@ -649,7 +649,7 @@ func (s *PrometheusInstantQueryData) UnmarshalJSON(data []byte) error {
 			}},
 		}
 	default:
-		return errors.New(fmt.Sprintf("%s result type not supported for PrometheusInstantQueryData", s.ResultType))
+		return fmt.Errorf("%s result type not supported for PrometheusInstantQueryData", s.ResultType)
 	}
 	return nil
 }
@@ -710,7 +710,7 @@ func (s *PrometheusInstantQueryData) MarshalJSON() ([]byte, error) {
 		}
 		return json.Marshal(res)
 	default:
-		return nil, errors.New(fmt.Sprintf("%s result type not supported for PrometheusInstantQueryData", s.ResultType))
+		return nil, fmt.Errorf("%s result type not supported for PrometheusInstantQueryData", s.ResultType)
 	}
 }
 
