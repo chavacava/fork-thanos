@@ -9,7 +9,6 @@ import (
 
 	"github.com/go-kit/log"
 	"github.com/go-kit/log/level"
-	"github.com/pkg/errors"
 
 	"github.com/thanos-io/thanos/pkg/store/storepb"
 )
@@ -45,7 +44,7 @@ func (r *recoverableStoreServer) recover(srv storepb.Store_SeriesServer) {
 			level.Error(r.logger).Log("err", err)
 		}
 	default:
-		if err := srv.Send(storepb.NewWarnSeriesResponse(errors.New(fmt.Sprintf("unknown error while processing Series: %v", e)))); err != nil {
+		if err := srv.Send(storepb.NewWarnSeriesResponse(fmt.Errorf("unknown error while processing Series: %v", e))); err != nil {
 			level.Error(r.logger).Log("err", err)
 		}
 	}
